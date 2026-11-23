@@ -1,0 +1,16 @@
+{
+  "name": "poda",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gestor de almacenamiento para Windows con estética de terminal. Motor en Python, interfaz web local.",
+  "scripts": {
+    "app": "py -3 -m poda",
+    "test": "py -3 -m unittest discover -s tests",
+    "exe": "py -3 -m PyInstaller --noconfirm --onefile --windowed --name Poda --icon ../scripts/poda.ico --add-data ../web;web --distpath build/dist --workpath build/work --specpath build Poda.pyw",
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/dev.mjs",
+    "deploy": "npm test && npm run build && npx --yes wrangler@4.151.2 deploy"
+  },
+  "engines": { "node": ">=22" }
+}

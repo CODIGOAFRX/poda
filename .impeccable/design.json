@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T20:15:00+01:00",
+  "title": "Design System: Poda",
+  "extensions": {
+    "colorMeta": {
+      "arcilla": { "role": "primary", "displayName": "Arcilla", "canonical": "#e0875f" },
+      "fondo": { "role": "neutral", "displayName": "Negro cálido", "canonical": "#0f0e0d" },
+      "tinta": { "role": "neutral", "displayName": "Tinta hueso", "canonical": "#ece6dc" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Cifra", "purpose": "Solo el espacio analizado, arriba a la izquierda." },
+      "body": { "displayName": "Cuerpo", "purpose": "Nombres de fila, pestañas y texto general." },
+      "label": { "displayName": "Etiqueta", "purpose": "Etiquetas de categoría, teclas y recuentos." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "facil", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Celdas, barras de tamaño y entrada de avisos y diálogos." },
+      { "name": "cascada", "value": "6ms por celda, máximo 600ms", "purpose": "Celdas que cambian al liberar espacio." },
+      { "name": "cifra", "value": "600ms, ease-out cúbica", "purpose": "La cifra grande baja contando al liberar espacio." }
+    ],
+    "breakpoints": [{ "name": "movil", "value": "760px" }]
+  },
+  "components": [
+    {
+      "name": "Botón principal", "kind": "button", "refersTo": "button-primary",
+      "description": "La acción que suelta lo marcado o confirma.",
+      "html": "<button class=\"ds-boton-primario\">Mandar a la papelera <kbd>supr</kbd></button>",
+      "css": ".ds-boton-primario { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border: 1px solid #e0875f; border-radius: 6px; background: #e0875f; color: #1a0f0a; font: 600 12.5px 'JetBrains Mono', monospace; cursor: pointer; transition: background-color 120ms; } .ds-boton-primario:hover { background: #ec9a74; border-color: #ec9a74; } .ds-boton-primario:focus-visible { outline: 1px solid #e0875f; outline-offset: 2px; } .ds-boton-primario kbd { padding: 0 4px; border: 1px solid #1a0f0a55; border-radius: 4px; font: inherit; font-size: 12px; }"
+    },
+    {
+      "name": "Fila de archivo", "kind": "custom", "refersTo": "row-active",
+      "description": "Casilla, icono de categoría, nombre con etiqueta, ruta, barra fina de tamaño, fecha y tamaño.",
+      "html": "<div class=\"ds-fila\"><span class=\"ds-casilla\"></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#8b5cf6\" stroke-width=\"1.5\"><path d=\"M4.5 3.2v9.6L12.5 8z\"/></svg><div class=\"ds-texto\"><p>viaje.mp4 <span class=\"ds-etiqueta\">Vídeo y audio</span></p><p class=\"ds-ruta\">~\\Videos</p><i class=\"ds-medida\"></i></div><span class=\"ds-fecha\">hace 2 días</span><span class=\"ds-tam\">3,2 GB</span></div>",
+      "css": ".ds-fila { display: grid; grid-template-columns: 16px 16px 1fr 128px 84px; align-items: center; gap: 14px; padding: 8px 16px; background: #0f0e0d; color: #ece6dc; font: 13px/1.45 'JetBrains Mono', monospace; } .ds-fila:hover { background: #1c1a18; } .ds-casilla { width: 16px; height: 16px; border: 1px solid #8f877d; border-radius: 4px; } .ds-texto { position: relative; padding-bottom: 5px; } .ds-texto p { margin: 0; } .ds-etiqueta { padding: 0 6px; border-radius: 4px; background: #8b5cf62e; color: #c4b0fb; font-size: 12px; } .ds-ruta, .ds-fecha { color: #8f877d; font-size: 12.5px; } .ds-medida { position: absolute; left: 0; bottom: 0; width: 60%; height: 2px; border-radius: 2px; background: #8b5cf6; } .ds-tam { text-align: right; font-weight: 500; }"
+    },
+    {
+      "name": "Rejilla del disco", "kind": "custom", "refersTo": "cell",
+      "description": "El disco en celdas; las huecas en arcilla son lo marcado para soltar.",
+      "html": "<div class=\"ds-rejilla\"><i style=\"background:#8b5cf6\"></i><i style=\"background:#8b5cf6\"></i><i style=\"background:#16a34a\"></i><i class=\"ds-soltar\"></i><i style=\"background:#4a4540\"></i><i style=\"background:#1e1c1a\"></i></div>",
+      "css": ".ds-rejilla { display: grid; grid-template-columns: repeat(6, 13px); gap: 2px; } .ds-rejilla i { width: 13px; height: 13px; border-radius: 2px; } .ds-rejilla .ds-soltar { background: #e0875f1f; box-shadow: inset 0 0 0 1.5px #e0875f; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El terreno en celdas",
+    "overview": "Poda dibuja el disco como un campo de celdas que se ven encoger. Terminal oscura y densa, monoespaciada, con una sola voz de marca (arcilla) para Poda y para lo que se va a soltar, y colores vivos solo donde identifican una categoría.",
+    "keyCharacteristics": ["Negro cálido sin tarjetas ni sombras", "JetBrains Mono y cifras tabulares", "Rejilla de 400 celdas con huecos de arcilla", "Teclado primero"],
+    "rules": [
+      { "name": "The Una Sola Voz Rule", "body": "La arcilla es de Poda y de soltar; ningún dato la toma prestada.", "section": "colors" },
+      { "name": "The Orden Fijo Rule", "body": "Categorías siempre en el mismo orden y color; un filtro atenúa, nunca repinta.", "section": "colors" },
+      { "name": "The Plano Por Norma Rule", "body": "Sin box-shadow; la profundidad la dan los escalones de superficie y las líneas de 1px.", "section": "elevation" }
+    ],
+    "dos": ["Usar los tokens de :root", "Acompañar cada color de categoría de nombre o icono", "Decir si cada acción se puede recuperar"],
+    "donts": ["Tarjetas, sombras, degradados o neón", "Arcilla para datos o estados ajenos a soltar", "Emoji o glifos Unicode como iconos"]
+  }
+}

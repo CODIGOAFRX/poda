@@ -1,0 +1,12 @@
+dist/
+build/
+*.spec
+__pycache__/
+tests/.tmp/
+node_modules/
+.wrangler/
+.impeccable/questions/
+.impeccable/review/
+.claude/
+.impeccable/mocks/
+.impeccable/live/

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poda</title>
+<meta name="description" content="Gestor de almacenamiento para Windows: qué ocupa tu disco, qué sobra y cómo soltarlo sin miedo.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f0e0d">
+<meta name="poda-descarga" content="">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="poda.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-poda" viewBox="0 0 16 16"><path d="M3 3l6.5 6.5M3 13l6.5-6.5" /><circle cx="11.5" cy="4.5" r="2" /><circle cx="11.5" cy="11.5" r="2" /></symbol>
+  <symbol id="i-video" viewBox="0 0 16 16"><path d="M4.5 3.2v9.6L12.5 8z" /></symbol>
+  <symbol id="i-dev" viewBox="0 0 16 16"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5" /></symbol>
+  <symbol id="i-imagen" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1" /><path d="M2.5 11.5l3.5-3.5 2.5 2.5 2-2 3 3" /><circle cx="10.5" cy="6" r="1" /></symbol>
+  <symbol id="i-appdata" viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="5" ry="1.8" /><path d="M3 4v8c0 1 2.2 1.8 5 1.8s5-.8 5-1.8V4M3 8c0 1 2.2 1.8 5 1.8s5-.8 5-1.8" /></symbol>
+  <symbol id="i-ia" viewBox="0 0 16 16"><path d="M8 1.8l1.6 4.6L14.2 8l-4.6 1.6L8 14.2 6.4 9.6 1.8 8l4.6-1.6z" /></symbol>
+  <symbol id="i-docs" viewBox="0 0 16 16"><path d="M4 1.8h5l3 3v9.4H4z" /><path d="M9 1.8v3h3M6 8.5h4M6 11h4" /></symbol>
+  <symbol id="i-apps" viewBox="0 0 16 16"><path d="M2.5 5L8 2l5.5 3v6L8 14l-5.5-3z" /><path d="M2.5 5L8 8l5.5-3M8 8v6" /></symbol>
+  <symbol id="i-otros" viewBox="0 0 16 16"><path d="M4 1.8h5l3 3v9.4H4z" /><path d="M9 1.8v3h3" /></symbol>
+  <symbol id="i-carpeta" viewBox="0 0 16 16"><path d="M1.8 3.5h4.4l1.5 1.6h6.5v7.4H1.8z" /></symbol>
+  <symbol id="i-resto" viewBox="0 0 16 16"><path d="M3 5h10M3 8h10M3 11h6" /></symbol>
+  <symbol id="i-limpiar" viewBox="0 0 16 16"><path d="M9.5 2l-3 6M4 8.5h6.5l1 5.5h-8.5z" /><path d="M6.5 11v3M9 11v3" /></symbol>
+  <symbol id="i-papelera" viewBox="0 0 16 16"><path d="M2.5 4.5h11M6 4.5V2.5h4v2M4 4.5l.8 9.5h6.4l.8-9.5" /></symbol>
+  <symbol id="i-aviso" viewBox="0 0 16 16"><path d="M8 2l6.5 11.5h-13z" /><path d="M8 6.5v3.2M8 11.6v.1" /></symbol>
+  <symbol id="i-candado" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1" /><path d="M5.5 7V5a2.5 2.5 0 015 0v2" /></symbol>
+  <symbol id="i-copia" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1" /><path d="M11 5V2H2v9h3" /></symbol>
+  <symbol id="i-flecha" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5" /></symbol>
+  <symbol id="i-subir" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" /></symbol>
+  <symbol id="i-recargar" viewBox="0 0 16 16"><path d="M13 8a5 5 0 11-1.5-3.6M13 2.5v3h-3" /></symbol>
+  <symbol id="i-descargar" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7L8 10.5 11.5 7M2.5 13.5h11" /></symbol>
+</svg>
+
+<div class="demo-aviso" data-demo hidden>
+  <p>Demostración con <strong>datos inventados</strong>: no lee tu disco ni borra nada.</p>
+  <p class="descarga" data-descarga-caja>
+    <small>Windows 10 y 11 · 8 MB · sin instalar. Al no estar firmada, Windows puede avisar: «Más información» y «Ejecutar de todas formas».</small>
+    <a class="boton boton-primario" data-descarga href="#"><svg class="ico"><use href="#i-descargar" /></svg>Descargar Poda para Windows</a>
+  </p>
+</div>
+
+<header class="barra">
+  <p class="logo"><svg class="ico"><use href="#i-poda" /></svg>poda</p>
+  <nav class="pestanas" role="tablist" aria-label="Vistas">
+    <button role="tab" id="tab-grandes" data-vista="grandes" aria-controls="panel"><kbd>1</kbd>Grandes<span class="cuenta" data-cuenta="grandes"></span></button>
+    <button role="tab" id="tab-carpetas" data-vista="carpetas" aria-controls="panel"><kbd>2</kbd>Carpetas</button>
+    <button role="tab" id="tab-limpieza" data-vista="limpieza" aria-controls="panel"><kbd>3</kbd>Limpieza<span class="cuenta" data-cuenta="limpieza"></span></button>
+    <button role="tab" id="tab-proyectos" data-vista="proyectos" aria-controls="panel"><kbd>4</kbd>Proyectos<span class="cuenta" data-cuenta="proyectos"></span></button>
+    <button role="tab" id="tab-duplicados" data-vista="duplicados" aria-controls="panel"><kbd>5</kbd>Duplicados<span class="cuenta" data-cuenta="duplicados"></span></button>
+    <button role="tab" id="tab-apps" data-vista="apps" aria-controls="panel"><kbd>6</kbd>Apps<span class="cuenta" data-cuenta="apps"></span></button>
+  </nav>
+  <p class="disco" data-disco></p>
+</header>
+
+<section class="resumen" aria-label="Resumen del disco">
+  <div class="resumen-cabeza">
+    <div>
+      <button class="raiz" type="button" data-cambiar title="Analizar otra carpeta o unidad"><svg class="ico"><use href="#i-carpeta" /></svg><span data-raiz>~</span></button>
+      <p class="cifra" data-cifra>0 <span>B</span></p>
+    </div>
+    <div class="estado" aria-live="polite">
+      <span class="latido" data-latido aria-hidden="true"><i></i><i></i><i></i></span>
+      <span data-estado>Preparando…</span>
+      <button class="enlace" type="button" data-reanalizar hidden><svg class="ico"><use href="#i-recargar" /></svg>Volver a analizar</button>
+    </div>
+  </div>
+  <div class="rejilla" data-rejilla role="img" aria-label="Mapa del disco"></div>
+  <ul class="leyenda" data-leyenda aria-label="Categorías: pulsa una para filtrar los archivos grandes"></ul>
+  <p class="bocadillo" data-bocadillo role="tooltip" hidden></p>
+</section>
+
+<main class="panel" id="panel" role="tabpanel" tabindex="-1">
+  <div class="herramientas" data-herramientas></div>
+  <div class="lista-marco" data-marco>
+    <ul class="lista" data-lista aria-label="Elementos"></ul>
+    <div class="vacio" data-vacio hidden></div>
+    <button class="boton mas" type="button" data-mas hidden></button>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="atajos" data-atajos>
+    <span><kbd>↑</kbd><kbd>↓</kbd>mover</span>
+    <span data-atajo="marcar"><kbd>espacio</kbd>marcar</span>
+    <span data-atajo-intro><kbd>↵</kbd>mostrar</span>
+    <span data-atajo="soltar"><kbd>supr</kbd>soltar</span>
+    <span data-atajo="filtrar"><kbd>/</kbd>filtrar</span>
+    <span data-atajo="agrupar"><kbd>g</kbd>agrupar</span>
+    <button class="enlace" type="button" data-ayuda><kbd>?</kbd>atajos</button>
+  </div>
+  <div class="accion" data-accion hidden>
+    <p><strong data-accion-cuenta></strong> <span data-accion-nota></span></p>
+    <div class="accion-botones">
+      <button class="boton" type="button" data-desmarcar>Desmarcar <kbd>esc</kbd></button>
+      <button class="boton boton-primario" type="button" data-soltar></button>
+    </div>
+  </div>
+  <p class="aviso" data-aviso role="status" hidden></p>
+</footer>
+
+<dialog class="dialogo" data-dialogo-confirmar aria-labelledby="confirmar-titulo">
+  <form method="dialog">
+    <h2 id="confirmar-titulo" data-confirmar-titulo></h2>
+    <ul class="dialogo-lista" data-confirmar-lista></ul>
+    <p class="dialogo-nota" data-confirmar-nota></p>
+    <div class="dialogo-botones">
+      <button class="boton" value="no" autofocus>Cancelar</button>
+      <button class="boton boton-primario" value="si" data-confirmar-si></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialogo" data-dialogo-carpeta aria-labelledby="carpeta-titulo">
+  <form method="dialog" data-form-carpeta>
+    <h2 id="carpeta-titulo">¿Qué analizo?</h2>
+    <ul class="accesos" data-accesos></ul>
+    <label class="campo">Otra ruta
+      <input type="text" name="ruta" data-ruta-libre placeholder="D:\Fotos" spellcheck="false" autocomplete="off">
+    </label>
+    <div class="dialogo-botones">
+      <button class="boton" value="no" formnovalidate>Cancelar</button>
+      <button class="boton boton-primario" value="si">Analizar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialogo" data-dialogo-ayuda aria-labelledby="ayuda-titulo">
+  <form method="dialog">
+    <h2 id="ayuda-titulo">Atajos de teclado</h2>
+    <dl class="tabla-atajos">
+      <dt><kbd>1</kbd>…<kbd>6</kbd></dt><dd>Cambiar de pestaña</dd>
+      <dt><kbd>↑</kbd> <kbd>↓</kbd> o <kbd>k</kbd> <kbd>j</kbd></dt><dd>Moverse por la lista</dd>
+      <dt><kbd>espacio</kbd></dt><dd>Marcar o desmarcar</dd>
+      <dt><kbd>ctrl</kbd> <kbd>a</kbd></dt><dd>Marcar todo lo que se ve</dd>
+      <dt><kbd>↵</kbd></dt><dd>Mostrar en el Explorador · entrar en la carpeta</dd>
+      <dt><kbd>⌫</kbd> o <kbd>←</kbd></dt><dd>Subir de carpeta</dd>
+      <dt><kbd>supr</kbd></dt><dd>Soltar lo marcado (pide confirmación)</dd>
+      <dt><kbd>/</kbd></dt><dd>Filtrar por nombre o ruta</dd>
+      <dt><kbd>g</kbd></dt><dd>Agrupar los archivos grandes por tipo</dd>
+      <dt><kbd>esc</kbd></dt><dd>Desmarcar · salir del filtro</dd>
+    </dl>
+    <div class="dialogo-botones"><button class="boton boton-primario" value="ok" autofocus>Entendido</button></div>
+  </form>
+</dialog>
+
+<template data-plantilla-fila>
+  <li class="fila">
+    <input class="marca" type="checkbox" tabindex="-1">
+    <svg class="ico ico-fila"><use /></svg>
+    <div class="fila-texto">
+      <p class="fila-nombre"><span class="nombre"></span><span class="etiqueta"></span></p>
+      <p class="fila-ruta"></p>
+      <span class="medida" aria-hidden="true"></span>
+    </div>
+    <span class="fila-fecha"></span>
+    <span class="fila-tam"></span>
+  </li>
+</template>
+</body>
+</html>
