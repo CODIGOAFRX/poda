@@ -127,7 +127,6 @@ button, input, select { font: inherit; color: inherit; }
   font-size: var(--t-s);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 120ms, border-color 120ms;
 }
 .boton:hover { background: var(--superficie-2); border-color: var(--tinta-3); }
 .boton:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -214,14 +213,6 @@ button, input, select { font: inherit; color: inherit; }
 }
 .pestanas button:hover { color: var(--tinta-2); }
 .pestanas button[aria-selected="true"] { color: var(--tinta); }
-.pestanas button[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 8px -1px;
-  height: 2px;
-  border-radius: 2px 2px 0 0;
-  background: var(--arcilla);
-}
 .pestanas button[aria-selected="true"] kbd { border-color: var(--arcilla); color: var(--arcilla-tinta); }
 
 .cuenta {
@@ -512,7 +503,7 @@ button, input, select { font: inherit; color: inherit; }
   border-radius: 2px;
   background: var(--c, var(--tinta-3));
   opacity: 0.85;
-  transition: width 400ms var(--facil);
+  transition: width var(--progress-dur) var(--progress-ease);
 }
 
 .fila-fecha { color: var(--tinta-3); font-size: var(--t-s); text-align: right; white-space: nowrap; }
@@ -549,7 +540,7 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--linea);
   overflow: hidden;
 }
-.progreso i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--arcilla); transition: width 300ms; }
+.progreso i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--arcilla); }
 
 .mas { margin: 12px var(--hueco) 0; }
 .mas[hidden] { display: none; }
@@ -599,10 +590,8 @@ button, input, select { font: inherit; color: inherit; }
   border-radius: 8px;
   background: var(--superficie-2);
   color: var(--tinta);
-  animation: entrar 260ms var(--facil);
 }
 .aviso b { color: var(--arcilla-tinta); }
-@keyframes entrar { from { opacity: 0; transform: translateY(6px); } }
 
 /* Diálogos ------------------------------------------------------------------------------------------------------ */
 
@@ -615,7 +604,6 @@ button, input, select { font: inherit; color: inherit; }
   color: var(--tinta);
 }
 .dialogo::backdrop { background: #0a0908c0; }
-.dialogo[open] { animation: entrar 220ms var(--facil); }
 .dialogo form { display: grid; gap: 16px; padding: 20px; }
 .dialogo h2 { font-size: var(--t-l); font-weight: 600; letter-spacing: -0.01em; }
 .dialogo-lista { display: grid; gap: 4px; max-height: 220px; overflow: auto; font-size: var(--t-s); }

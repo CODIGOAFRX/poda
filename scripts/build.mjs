@@ -34,7 +34,7 @@ for (const f of (await archivos(resolve(out, 'js'))).filter((x) => x.endsWith('.
 }
 
 let html = await readFile(resolve(out, 'index.html'), 'utf8');
-html = html.replace('href="poda.css"', `href="poda.css?v=${v}"`).replace('src="js/app.js"', `src="js/app.js?v=${v}"`);
+html = html.replace(/href="(poda|transiciones)\.css"/g, `href="$1.css?v=${v}"`).replace('src="js/app.js"', `src="js/app.js?v=${v}"`);
 
 let tamExe = 0;
 try {

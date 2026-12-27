@@ -3,6 +3,7 @@
 import { crearApi } from './api.js';
 import { crearRejilla } from './rejilla.js';
 import { duracion, haceCuanto, numero, partes, tamano } from './formato.js';
+import { mirar, repintarFilas } from './transiciones.js';
 
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
 
@@ -558,6 +559,7 @@ function pintarFilas(items) {
     const li = el.plantilla.content.firstElementChild.cloneNode(true);
     const indice = S.items.push(it) - 1;
     li.dataset.indice = indice;
+    li.dataset.fila = `${S.vista}|${it.clave ?? it.ruta ?? it.nombre}`;
     li.tabIndex = -1;
     if (it.cat) li.dataset.cat = it.cat;
     li.classList.toggle('abre', !!it.abre);
@@ -587,7 +589,7 @@ function pintarFilas(items) {
     }
     return li;
   });
-  el.lista.replaceChildren(...nodos);
+  repintarFilas(el.lista, () => el.lista.replaceChildren(...nodos));
   S.foco = Math.min(S.foco, Math.max(0, S.items.length - 1));
 }
 
@@ -916,4 +918,5 @@ if (api.modo === 'demo') {
   document.body.classList.add('demo');
 }
 cambiarVista('grandes');
+mirar($('.pestanas'));
 latir();
