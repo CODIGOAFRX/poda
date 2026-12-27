@@ -551,7 +551,6 @@ function pintarFilas(items) {
   const nodos = items.map((it) => {
     if (it.grupo) {
       const li = Object.assign(document.createElement('li'), { className: 'grupo' });
-      li.setAttribute('role', 'presentation');
       li.append(Object.assign(document.createElement('b'), { textContent: it.grupo }));
       if (it.nota) li.append(nota(it.nota));
       return li;

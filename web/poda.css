@@ -443,7 +443,8 @@ button, input, select { font: inherit; color: inherit; }
 .fila.marcada { background: var(--arcilla-fondo); }
 .fila.marcada.activa { background: #e0875f2e; }
 .fila:focus-visible { outline-offset: -1px; }
-.fila.apagada { opacity: 0.5; }
+.fila.apagada .nombre { color: var(--tinta-3); }
+.fila.apagada .ico { opacity: 0.5; }
 .fila.abre { cursor: pointer; }
 
 .marca {
@@ -683,6 +684,9 @@ button, input, select { font: inherit; color: inherit; }
   body, body.demo { display: block; height: auto; overflow: visible; }
   .panel { display: block; }
   .lista-marco { overflow: visible; }
+  /* Los avisos largos bajan de línea en vez de ensanchar la página. */
+  .fila-nombre { flex-wrap: wrap; }
+  .fila-nombre .etiqueta { flex: 0 1 auto; }
   .pie { position: sticky; bottom: 0; z-index: 4; background: var(--fondo); }
   .pie:has(.accion[hidden]) { border-top: 0; }
 }
