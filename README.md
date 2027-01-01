@@ -100,3 +100,5 @@ Requisitos: Windows 10 u 11 y Python 3.10 o superior (solo para desarrollar; el 
 
 `Poda.exe` no está firmado: la primera vez Windows SmartScreen puede avisar. «Más información» y «Ejecutar de
 todas formas».
+
+© 2027 Pedro Gómez
